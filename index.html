@@ -3,451 +3,612 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maternity Hub | Intervada Solutions LLC</title>
+  <title>Intervada Solutions LLC | Makers of Hazel</title>
+  <meta name="description" content="Intervada Solutions LLC is an independent software studio crafting thoughtful, privacy-first mobile applications for modern families — developers of Hazel: Pregnancy & Baby Care.">
+  <link rel="canonical" href="https://intervadasolutions.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Intervada Solutions LLC | Developers of Hazel">
+  <meta property="og:description" content="Independent software studio building calm, privacy-first tools for growing families. Makers of Hazel: Pregnancy & Baby Care.">
+  <meta property="og:url" content="https://intervadasolutions.com/">
+  <meta property="og:image" content="https://intervadasolutions.com/logo-intervada-full.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="logo-intervada.png" type="image/png">
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Organization Structured Data (D-U-N-S & Apple/Google Verification) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Intervada Solutions LLC",
+    "url": "https://intervadasolutions.com",
+    "logo": "https://intervadasolutions.com/logo-intervada-full.png",
+    "duns": "149997352",
+    "email": "contact@intervadasolutions.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "30 N Gould St, STE R",
+      "addressLocality": "Sheridan",
+      "addressRegion": "WY",
+      "postalCode": "82801",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+
   <style>
     :root {
-      --primary: #5A7865;
-      --primary-light: #E8EFEA;
-      --accent: #E2C799;
-      --accent-soft: #F9F5EC;
+      --forest: #2F4F3E;
+      --forest-dark: #21392C;
+      --forest-soft: #E9F0EC;
+      --gold: #E8C589;
+      --slate-dark: #0F172A;
       --text-main: #1E293B;
-      --text-muted: #64748B;
+      --text-muted: #5B677A;
       --bg: #FAFAF8;
       --surface: #FFFFFF;
       --border: #E2E8F0;
-      --radius-sm: 8px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-      --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.01);
+      --plum-top: #341129;
+      --plum-deep: #121728;
+      --radius-md: 18px;
+      --radius-lg: 28px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+
+    /* ================= HEADER ================= */
     header {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(250, 250, 248, 0.9);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 100;
       border-bottom: 1px solid var(--border);
     }
     .nav-container {
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 1.1rem 1.5rem;
+      padding: 0.95rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 0.75rem;
       text-decoration: none;
-      color: var(--text-main);
+      color: var(--slate-dark);
     }
     .brand-logo {
       width: 40px;
       height: 40px;
-      background: var(--primary);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: 800;
-      font-size: 1.25rem;
-      font-family: 'Outfit', sans-serif;
+      border-radius: 11px;
+      object-fit: cover;
+      display: block;
+      background: var(--forest);
+      box-shadow: 0 3px 10px rgba(47, 79, 62, 0.2);
     }
     .brand-name {
       font-family: 'Outfit', sans-serif;
       font-weight: 700;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       letter-spacing: -0.02em;
+      line-height: 1.1;
     }
-    .brand-tag {
-      font-size: 0.75rem;
-      color: var(--text-muted);
+    .brand-sub {
       display: block;
-      font-weight: 500;
-    }
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 1.75rem;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--text-muted);
+      font-size: 0.72rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
     }
-    nav a:hover, nav a.active {
-      color: var(--primary);
-    }
-    .btn {
+    .hazel-nav-link {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      gap: 0.45rem;
       text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--forest);
+      background: var(--forest-soft);
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 4px 14px rgba(90, 120, 101, 0.35);
-    }
-    .btn-primary:hover {
-      background: #4A6354;
+    .hazel-nav-link:hover {
+      background: #DCE8E0;
       transform: translateY(-1px);
     }
-    .hero {
-      padding: 5rem 1.5rem 4rem;
+
+    /* ================= STUDIO HERO ================= */
+    .studio-hero {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 2.75rem;
       text-align: center;
-      max-width: 900px;
+    }
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.95rem;
+      background: var(--forest-soft);
+      color: var(--forest);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.25rem;
+    }
+    .studio-hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.15rem, 4.4vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--slate-dark);
+      margin-bottom: 1rem;
+    }
+    .studio-hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 620px;
       margin: 0 auto;
     }
-    .badge {
+
+    /* ================= HAZEL FLAGSHIP SHOWCASE ================= */
+    .showcase-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem 4.75rem;
+    }
+    .hazel-card {
+      background:
+        radial-gradient(circle at 82% 16%, rgba(167, 68, 129, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 14% 85%, rgba(114, 58, 158, 0.22) 0%, transparent 50%),
+        linear-gradient(160deg, var(--plum-top) 0%, #1B0D1E 48%, var(--plum-deep) 100%);
+      border-radius: var(--radius-lg);
+      padding: 3.25rem 2.75rem 3.5rem;
+      color: #FFFFFF;
+      box-shadow: 0 24px 54px -14px rgba(15, 23, 42, 0.28);
+    }
+    .hazel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 2.75rem;
+    }
+    .hazel-identity {
+      max-width: 560px;
+    }
+    .hazel-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.95rem;
+    }
+    .hazel-app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      object-fit: cover;
+      background: #2D1024;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .hazel-kicker {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.1rem;
+    }
+    .hazel-wordmark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 2.2rem;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+    .hazel-identity h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+    }
+    .hazel-identity p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.98rem;
+      line-height: 1.62;
+      margin-bottom: 1.25rem;
+    }
+    .hazel-web-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      background: var(--primary-light);
-      color: var(--primary);
-      border-radius: 9999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
+      background: var(--gold);
+      color: #1A1208;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(232, 197, 137, 0.25);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+    .hazel-web-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    /* Store Badges */
+    .store-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-self: center;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(255, 255, 255, 0.96);
+      color: #120E1A;
+      text-decoration: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: 14px;
+      min-width: 210px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.16s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+    .store-btn:hover {
+      transform: translateY(-2px);
+      background: #FFFFFF;
+    }
+    .store-btn svg { flex-shrink: 0; }
+    .store-btn-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+    .store-btn-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #554D68;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .hero h1 {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 3.75rem);
+    .store-btn-main {
+      font-size: 1.02rem;
       font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      color: #0F172A;
+      letter-spacing: -0.02em;
     }
-    .hero p {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      max-width: 680px;
-      margin: 0 auto 2.5rem;
-    }
-    .features-grid {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 5rem;
+
+    /* 3-Phone Promo Grid (Frameless — screenshots already carry native iPhone bezel) */
+    .screens-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
+      align-items: start;
     }
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .feature-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-    .feature-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: var(--radius-md);
+    .screen-item {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      font-size: 1.75rem;
-      margin-bottom: 1.5rem;
-      background: var(--accent-soft);
+      text-align: center;
     }
-    .feature-card h3 {
+    .screen-img {
+      width: 248px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 38px;
+      margin-bottom: 1.1rem;
+      filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.45));
+      transition: transform 0.22s ease;
+    }
+    .screen-item:hover .screen-img {
+      transform: translateY(-4px);
+    }
+    .screen-step {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .screen-item h3 {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.25rem;
     }
-    .feature-card p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 1rem;
+    .screen-item p {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 260px;
+      line-height: 1.48;
     }
-    .feature-card ul {
-      list-style: none;
-      padding-top: 0.5rem;
-      border-top: 1px dashed var(--border);
-    }
-    .feature-card li {
-      font-size: 0.9rem;
-      color: var(--text-main);
-      padding: 0.35rem 0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .feature-card li::before {
-      content: "•";
-      color: var(--primary);
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-    .values-banner {
-      background: white;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 4rem 1.5rem;
-    }
-    .values-container {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 2.5rem;
-      text-align: left;
-    }
-    .value-item h4 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: var(--primary);
-    }
-    .value-item p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
+
+    /* ================= FOOTER ================= */
     footer {
-      background: #0F172A;
+      background: var(--slate-dark);
       color: #94A3B8;
-      padding: 4rem 1.5rem 2rem;
-      font-size: 0.9rem;
+      padding: 3.5rem 1.5rem 2rem;
+      font-size: 0.88rem;
     }
     .footer-container {
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid #334155;
+      grid-template-columns: 1.9fr 1fr 1fr;
+      gap: 2.75rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid #1E293B;
     }
     .footer-brand h4 {
-      color: white;
+      color: #FFFFFF;
       font-family: 'Outfit', sans-serif;
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      margin-bottom: 0.55rem;
     }
     .footer-brand p {
-      max-width: 400px;
-      margin-bottom: 1rem;
-      line-height: 1.5;
+      max-width: 410px;
+      margin-bottom: 0.85rem;
+      line-height: 1.55;
     }
     .footer-links h5 {
-      color: white;
+      color: #FFFFFF;
       font-weight: 700;
-      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
     }
-    .footer-links ul {
-      list-style: none;
-    }
-    .footer-links li {
-      margin-bottom: 0.6rem;
-    }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 0.55rem; }
     .footer-links a {
       color: #94A3B8;
       text-decoration: none;
-      transition: color 0.2s;
+      transition: color 0.2s ease;
     }
-    .footer-links a:hover {
-      color: white;
-    }
+    .footer-links a:hover { color: #FFFFFF; }
     .footer-bottom {
-      max-width: 1160px;
-      margin: 2rem auto 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
+      max-width: 1120px;
+      margin: 1.65rem auto 0;
       font-size: 0.82rem;
+      color: #64748B;
     }
-    @media (max-width: 768px) {
+
+    /* Pre-Launch Toast Banner */
+    .launch-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1E293B;
+      color: #FFFFFF;
+      border: 1px solid rgba(232, 197, 137, 0.45);
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      text-align: center;
+      max-width: 92vw;
+    }
+    .launch-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .hazel-card { padding: 2.4rem 1.5rem 2.75rem; }
+      .hazel-top { flex-direction: column; align-items: flex-start; }
+      .store-actions { flex-direction: row; flex-wrap: wrap; align-self: flex-start; }
+      .screens-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .footer-container { grid-template-columns: 1fr; gap: 2rem; }
-      nav ul { display: none; }
+    }
+    @media (max-width: 560px) {
+      .nav-container { padding: 0.85rem 1rem; }
+      .store-actions { width: 100%; }
+      .store-btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
+
+  <!-- CLEAN STUDIO HEADER -->
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand">
-        <div class="brand-logo">M</div>
+      <a href="index.html" class="brand" aria-label="Intervada Solutions Home">
+        <img src="logo-intervada.png" alt="Intervada Solutions Logo" class="brand-logo">
         <div>
-          <div class="brand-name">Maternity Hub</div>
-          <span class="brand-tag">by Intervada Solutions LLC</span>
+          <span class="brand-name">Intervada Solutions</span>
+          <span class="brand-sub">Software Studio</span>
         </div>
       </a>
-      <nav>
-        <ul>
-          <li><a href="index.html" class="active">Overview</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
-          <li><a href="mailto:contact@intervadasolutions.com" class="btn btn-primary">Contact Us</a></li>
-        </ul>
-      </nav>
+      <a href="https://thehazel.app" class="hazel-nav-link" target="_blank" rel="noopener">
+        Explore Hazel &rarr;
+      </a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="badge">Privacy-First Maternal & Child Health</div>
-      <h1>One Unified Journey from Conception to Toddlerhood</h1>
-      <p>Maternity Hub seamlessly supports growing families across fertility tracking, pregnancy development, infant sleep schedules, first foods, and developmental milestones.</p>
+    <!-- STUDIO INTRO -->
+    <section class="studio-hero">
+      <div class="studio-badge">Independent Consumer App Studio</div>
+      <h1>Thoughtful, privacy-first software for modern families.</h1>
+      <p>Intervada Solutions LLC designs and publishes calm, encrypted mobile tools that help families navigate every milestone together — with zero ads and zero health-data brokerage.</p>
     </section>
 
-    <section class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">🌸</div>
-        <h3>1. Trying to Conceive (TTC)</h3>
-        <p>Comprehensive cycle intelligence and ovulation tracking designed with biological rhythm in mind.</p>
-        <ul>
-          <li>Menstrual cycle & period logging</li>
-          <li>Basal Body Temperature (BBT) & Cervical Mucus</li>
-          <li>Fertile window & ovulation predictions</li>
-          <li>Symptom, hydration, and medication tracking</li>
-        </ul>
-      </div>
+    <!-- FLAGSHIP APP: HAZEL -->
+    <section class="showcase-wrap" aria-label="Flagship Product Hazel">
+      <div class="hazel-card">
+        <div class="hazel-top">
+          <div class="hazel-identity">
+            <div class="hazel-title-row">
+              <img src="hazel-icon.png" alt="Hazel App Icon" class="hazel-app-icon">
+              <div>
+                <span class="hazel-kicker">Flagship Application • iOS &amp; Android</span>
+                <span class="hazel-wordmark">Hazel</span>
+              </div>
+            </div>
+            <h2>From conception through pregnancy to parenthood.</h2>
+            <p>Cycle intelligence, week-by-week pregnancy tracking, smart 24-hour infant sleep schedules, 100 first solids, and developmental milestones — synced privately across up to 8 family caregivers.</p>
+            <a href="https://thehazel.app" class="hazel-web-btn" target="_blank" rel="noopener">
+              Visit Official Website — thehazel.app &nearr;
+            </a>
+          </div>
 
-      <div class="feature-card">
-        <div class="feature-icon">🌱</div>
-        <h3>2. Pregnancy Care</h3>
-        <p>Week-by-week fetal growth milestones, intuitive routine logs, and reassuring maternal wellness tracking.</p>
-        <ul>
-          <li>Week-by-week fetal size & developmental facts</li>
-          <li>Fetal kick counter & movement logs</li>
-          <li>Maternal symptoms, appetite, and weight tracking</li>
-          <li>Hydration, activity, and rest monitoring</li>
-        </ul>
-      </div>
+          <div class="store-actions">
+            <a href="#app-store" class="store-btn js-store-link" data-store="ios" aria-label="Download Hazel on the App Store">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.3c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+              </svg>
+              <span class="store-btn-text">
+                <span class="store-btn-sub">Download on the</span>
+                <span class="store-btn-main">App Store</span>
+              </span>
+            </a>
 
-      <div class="feature-card">
-        <div class="feature-icon">🌙</div>
-        <h3>3. Sleep & Daily Care</h3>
-        <p>Predictive sleep windows and daily care routines tailored to your baby's natural wake windows.</p>
-        <ul>
-          <li>Algorithmic nap, wake window, and bedtime planning</li>
-          <li>Breastfeeding, bottle, and pumping logs</li>
-          <li>Diaper tracking, bath routines, and baby meds</li>
-          <li>Continuous background ambient loops & lullabies</li>
-        </ul>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🥑</div>
-        <h3>4. First Foods & Solids</h3>
-        <p>Guided introduction to solids, allergen tracking, and wholesome meal inspiration for growing babies.</p>
-        <ul>
-          <li>Comprehensive food database across all groups</li>
-          <li>Common allergen exposure logging & reaction notes</li>
-          <li>Age-appropriate recipe ideas and textures</li>
-          <li>Pediatrician-informed safety principles</li>
-        </ul>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🧸</div>
-        <h3>5. Milestones & Activities</h3>
-        <p>Track your baby's motor, cognitive, speech, and social milestones from birth through 24 months.</p>
-        <ul>
-          <li>Age-appropriate milestones (0 to 24 months)</li>
-          <li>Speech, cognitive, motor, and social skills</li>
-          <li>Play ideas and developmental activity suggestions</li>
-          <li>Informed by pediatric literature & Pathways.org</li>
-        </ul>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🛡️</div>
-        <h3>6. Zero-Ad Privacy & Family Sync</h3>
-        <p>Real-time family collaboration without sacrificing the privacy of your sensitive health data.</p>
-        <ul>
-          <li>Zero data sale or commercial data brokerage</li>
-          <li>No third-party ad networks or tracking SDKs</li>
-          <li>Live real-time sync with partner or caregiver</li>
-          <li>End-to-end cloud encryption (AES-256 / TLS)</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="values-banner">
-      <div class="values-container">
-        <div class="value-item">
-          <h4>🔒 Your Data Stays Yours</h4>
-          <p>We do not sell, rent, or trade your personal or health data. We never share your logs with advertising platforms or data brokers.</p>
+            <a href="#google-play" class="store-btn js-store-link" data-store="android" aria-label="Get Hazel on Google Play">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.96 1.96 0 0 1-.49-1.31V3.124c0-.51.19-.96.49-1.31zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.25 1.25 0 0 1 0 2.168l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+              </svg>
+              <span class="store-btn-text">
+                <span class="store-btn-sub">Get it on</span>
+                <span class="store-btn-main">Google Play</span>
+              </span>
+            </a>
+          </div>
         </div>
-        <div class="value-item">
-          <h4>🩺 Educational & Supportive</h4>
-          <p>Our algorithms provide gentle, mathematical routines and educational facts—never replacing professional medical or clinical advice.</p>
-        </div>
-        <div class="value-item">
-          <h4>👨‍👩‍👧 Family Collaboration</h4>
-          <p>Seamlessly share daily care routines, feeding logs, and sleep timers with your spouse, partner, or trusted caregivers.</p>
+
+        <!-- 3 CORE CHAPTER SCREENSHOTS -->
+        <div class="screens-grid">
+          <div class="screen-item">
+            <img src="hazel-screen-3.webp" alt="Hazel Conception and Cycle Dial" class="screen-img" width="248" height="538" loading="lazy">
+            <span class="screen-step">Chapter 1</span>
+            <h3>Conception &amp; Cycle</h3>
+            <p>Fertile window predictions, ovulation confirmation, and cycle rhythm insights.</p>
+          </div>
+
+          <div class="screen-item">
+            <img src="hazel-screen-1.webp" alt="Hazel Week-by-Week Pregnancy Dial" class="screen-img" width="248" height="538" loading="lazy">
+            <span class="screen-step">Chapter 2</span>
+            <h3>Pregnancy Journey</h3>
+            <p>Week-by-week fetal development, size comparisons, and maternal wellness logs.</p>
+          </div>
+
+          <div class="screen-item">
+            <img src="hazel-screen-2.webp" alt="Hazel 24-Hour Baby Sleep and Care Dial" class="screen-img" width="248" height="538" loading="lazy">
+            <span class="screen-step">Chapter 3</span>
+            <h3>Infant Sleep &amp; Care</h3>
+            <p>Predictive 24-hour sleep windows, feeding timers, solids, and soothing night tools.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- CORPORATE & COMPLIANCE FOOTER -->
   <footer>
     <div class="footer-container">
       <div class="footer-brand">
         <h4>Intervada Solutions LLC</h4>
-        <p>Maternity Hub is developed and published by Intervada Solutions LLC, a Wyoming Limited Liability Company dedicated to thoughtful, privacy-first software for parents and families.</p>
+        <p>Hazel is developed and published by Intervada Solutions LLC, a Wyoming Limited Liability Company dedicated to thoughtful, privacy-first software for parents and families.</p>
         <p><strong>Corporate Address:</strong><br>30 N Gould St, STE R<br>Sheridan, WY 82801, United States</p>
         <p><strong>D-U-N-S® Number:</strong> 149997352</p>
       </div>
+
       <div class="footer-links">
-        <h5>Legal & Compliance</h5>
+        <h5>Legal &amp; Privacy</h5>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms and Conditions of Use</a></li>
-          <li><a href="privacy.html#us-state-privacy">US Consumer Health Notice</a></li>
-          <li><a href="privacy.html#gdpr">EU / UK GDPR Compliance</a></li>
+          <li><a href="https://thehazel.app/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://thehazel.app/terms.html" target="_blank" rel="noopener">Terms of Service</a></li>
         </ul>
       </div>
+
       <div class="footer-links">
-        <h5>Contact & Support</h5>
+        <h5>Contact</h5>
         <ul>
           <li><a href="mailto:contact@intervadasolutions.com">contact@intervadasolutions.com</a></li>
-          <li><a href="mailto:support@intervadasolutions.com">support@intervadasolutions.com</a></li>
         </ul>
       </div>
     </div>
+
     <div class="footer-bottom">
-      <div>© 2026 Intervada Solutions LLC. All rights reserved.</div>
-      <div>Maternity Hub™ is a trademark of Intervada Solutions LLC.</div>
+      <div>&copy; 2026 Intervada Solutions LLC. All rights reserved.</div>
     </div>
   </footer>
+
+  <!-- Pre-Launch Store Toast -->
+  <div id="launchToast" class="launch-toast" role="status" aria-live="polite">
+    ✨ Hazel v1.0 is in final App Store &amp; Google Play review and launching soon!
+  </div>
+
+  <script>
+    // =========================================================================
+    // PASTE LIVE APP STORE & GOOGLE PLAY URLS HERE ONCE PUBLISHED
+    // =========================================================================
+    const STORE_LINKS = {
+      ios: "",     // e.g. "https://apps.apple.com/app/id6833201529"
+      android: ""  // e.g. "https://play.google.com/store/apps/details?id=com.hazel.app.hazel"
+    };
+
+    const toast = document.getElementById('launchToast');
+    let toastTimer = null;
+
+    document.querySelectorAll('.js-store-link').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const platform = btn.dataset.store;
+        const liveUrl = STORE_LINKS[platform];
+        if (liveUrl) {
+          window.open(liveUrl, '_blank', 'noopener');
+        } else {
+          e.preventDefault();
+          const label = platform === 'ios' ? 'App Store' : 'Google Play';
+          toast.textContent = `✨ Hazel is in final ${label} review — visit thehazel.app for full details!`;
+          toast.classList.add('visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('visible'), 3600);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
